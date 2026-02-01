@@ -1,0 +1,306 @@
+<!-- BillWise – Professional Multi‑Section Web App
+     HTML + CSS + JS | App‑like, modern, scalable UI -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BillWise</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:#f1f5f9;
+  color:#0f172a;
+}
+header{
+  background:linear-gradient(135deg,#6366f1,#4338ca);
+  color:white;
+  padding:22px;
+  font-size:24px;
+  font-weight:700;
+}
+.insights{
+  margin:30px auto;
+  max-width:1100px;
+  background:linear-gradient(135deg,#eef2ff,#e0e7ff);
+  border-radius:20px;
+  padding:24px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08)
+}
+.insights h3{margin-top:0;font-size:20px}
+.insights-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px
+}
+.insight-card{
+  background:white;
+  border-radius:16px;
+  padding:16px;
+  box-shadow:0 6px 18px rgba(0,0,0,.08)
+}
+.insight-card span{font-size:13px;color:#64748b}
+.insight-card strong{display:block;font-size:22px;margin-top:6px}
+
+
+
+
+.subheader{font-size:14px;opacity:.9}
+.app{max-width:1100px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:260px 1fr;gap:20px}
+.sidebar{
+  background:white;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08)
+}
+.sidebar h3{margin-top:0}
+.nav-btn{
+  display:block;
+  width:100%;
+  padding:14px;
+  margin-bottom:10px;
+  border:none;
+  border-radius:12px;
+  background:#f1f5f9;
+  text-align:left;
+  font-weight:600;
+  cursor:pointer
+}
+.nav-btn.active{background:#4f46e5;color:white}
+.main{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px
+}
+.card{
+  background:white;
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08)
+}
+.card h4{margin-top:0}
+button.primary{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  background:#4f46e5;
+  color:white;
+  font-weight:600;
+  cursor:pointer
+}
+input{
+  width:100%;
+  padding:12px;
+  margin-bottom:12px;
+  border-radius:10px;
+  border:1px solid #e5e7eb
+}
+.list-item{padding:12px;border-bottom:1px solid #e5e7eb}
+.list-item:last-child{border:none}
+.balance{display:flex;justify-content:space-between;margin:8px 0}
+.positive{color:#16a34a;font-weight:600}
+.negative{color:#dc2626;font-weight:600}
+.hidden{display:none}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.footer{margin-top:40px;background:#0f172a;color:#e5e7eb}
+.footer-inner{max-width:1100px;margin:auto;padding:40px 20px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.footer h3{margin:0 0 10px;font-size:20px}
+.footer h4{margin:0 0 10px;font-size:14px;letter-spacing:.5px;text-transform:uppercase;color:#c7d2fe}
+.footer p{font-size:14px;line-height:1.6;opacity:.9}
+.footer a{display:block;color:#e5e7eb;text-decoration:none;font-size:14px;margin-bottom:8px;opacity:.85}
+.footer a:hover{opacity:1;color:#c7d2fe}
+.footer-bottom{text-align:center;padding:14px;font-size:13px;background:#020617;color:#94a3b8}
+@media(max-width:800px){.footer-inner{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  BillWise
+  <div class="subheader">Smart Expense & Bill Management</div>
+</header>
+
+<div class="app">
+  <div class="grid">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h3>Dashboard</h3>
+      <button class="nav-btn active" onclick="showSection('overview')">📊 Overview</button>
+      <button class="nav-btn" onclick="showSection('groups')">👥 Groups</button>
+      <button class="nav-btn" onclick="showSection('expenses')">💸 Expenses</button>
+      <button class="nav-btn" onclick="showSection('balances')">⚖️ Balances</button>
+      <button class="nav-btn" onclick="showSection('add')">➕ Add Expense</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <!-- OVERVIEW -->
+      <section id="overview" class="card">
+        <h4>Overview</h4>
+        <p>Total Groups: <b id="totalGroups">0</b></p>
+        <p>Total Expenses: <b id="totalExpenses">0</b></p>
+        <button class="primary" onclick="showSection('groups')">Manage Groups</button>
+      </section>
+
+      <!-- GROUPS -->
+      <section id="groups" class="card hidden">
+        <h4>Groups</h4>
+        <div id="groupList"></div>
+        <input id="groupName" placeholder="Group name" />
+        <input id="groupMembers" placeholder="Members (Ali, Sara, Ahmed)" />
+        <button class="primary" onclick="addGroup()">Create Group</button>
+      </section>
+
+      <!-- EXPENSES -->
+      <section id="expenses" class="card hidden">
+        <h4>Expenses</h4>
+        <div id="expenseList"></div>
+      </section>
+
+      <!-- BALANCES -->
+      <section id="balances" class="card hidden">
+        <h4>Balances</h4>
+        <div id="balanceList"></div>
+      </section>
+
+      <!-- ADD EXPENSE -->
+      <section id="add" class="card hidden">
+        <h4>Add Expense</h4>
+        <input id="expTitle" placeholder="Expense title" />
+        <input id="expAmount" type="number" placeholder="Amount" />
+        <input id="expPaidBy" placeholder="Paid by" />
+        <div id="participants"></div>
+        <button class="primary" onclick="addExpense()">Save Expense</button>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- INSIGHTS SECTION -->
+<section class="insights">
+  <h3>📈 Smart Insights</h3>
+  <div class="insights-grid">
+    <div class="insight-card">
+      <span>Active Groups</span>
+      <strong id="insightGroups">0</strong>
+    </div>
+    <div class="insight-card">
+      <span>Total Expenses</span>
+      <strong id="insightExpenses">0</strong>
+    </div>
+    <div class="insight-card">
+      <span>Most Active Group</span>
+      <strong id="insightTop">—</strong>
+    </div>
+    <div class="insight-card">
+      <span>Status</span>
+      <strong>All Settled</strong>
+    </div>
+  </div>
+</section>
+
+
+<script>
+let groups=JSON.parse(localStorage.getItem('billwise_groups'))||[];
+let currentGroup=0;
+function save(){localStorage.setItem('billwise_groups',JSON.stringify(groups))}
+function showSection(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));event.target.classList.add('active');render()}
+function addGroup(){groups.push({name:groupName.value,members:groupMembers.value.split(',').map(m=>m.trim()),expenses:[]});save();render()}
+function addExpense(){groups[currentGroup].expenses.push({title:expTitle.value,amount:+expAmount.value,paidBy:expPaidBy.value,participants:groups[currentGroup].members});save();render()}
+function render() {
+  // OVERVIEW
+  totalGroups.innerText = groups.length;
+
+  let totalExpenseCount = 0;
+  let totalAmount = 0;
+
+  groupList.innerHTML = '';
+  expenseList.innerHTML = '';
+  balanceList.innerHTML = '';
+  participants.innerHTML = '';
+
+  if (groups.length === 0) {
+    totalExpenses.innerText = 0;
+    return;
+  }
+
+  // GROUP LIST
+  groups.forEach((group, index) => {
+    groupList.innerHTML += `
+      <div class="list-item" onclick="currentGroup=${index}; render()">
+        ${group.name}
+      </div>
+    `;
+
+    group.expenses.forEach(exp => {
+      totalExpenseCount++;
+      totalAmount += exp.amount;
+    });
+  });
+
+  totalExpenses.innerText = totalAmount;
+
+  const group = groups[currentGroup];
+
+  // EXPENSE LIST
+  if (group) {
+    group.expenses.forEach(exp => {
+      expenseList.innerHTML += `
+        <div class="list-item">
+          <b>${exp.title}</b><br>
+          Rs ${exp.amount} paid by ${exp.paidBy}
+        </div>
+      `;
+    });
+  }
+
+  // BALANCE CALCULATION
+  if (group) {
+    let balances = {};
+
+    group.members.forEach(m => balances[m] = 0);
+
+    group.expenses.forEach(exp => {
+      let share = exp.amount / exp.participants.length;
+
+      exp.participants.forEach(p => {
+        balances[p] -= share;
+      });
+
+      balances[exp.paidBy] += exp.amount;
+    });
+
+    Object.keys(balances).forEach(person => {
+      balanceList.innerHTML += `
+        <div class="balance">
+          <span>${person}</span>
+          <span class="${balances[person] >= 0 ? 'positive' : 'negative'}">
+            Rs ${balances[person].toFixed(0)}
+          </span>
+        </div>
+      `;
+    });
+  }
+
+  // PARTICIPANTS (ADD EXPENSE SECTION)
+  if (group) {
+    group.members.forEach(member => {
+      participants.innerHTML += `
+        <label>
+          <input type="checkbox" checked> ${member}
+        </label><br>
+      `;
+    });
+  }
+}
+
+</script>
+</body>
+</html>
